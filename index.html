@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="XTLG9lxikMYpd6OU7Rgeck51SUnNTI2NEt4I1RmgEq8" />
+    <title>20 Live Websites! | Milestone Celebration</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QRCode.js for instant client-side QR generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        glowPulse: {
+                            '0%, 100%': { boxShadow: '0 0 25px rgba(250, 204, 21, 0.15), 0 0 50px rgba(168, 85, 247, 0.15)' },
+                            '50%': { boxShadow: '0 0 35px rgba(34, 211, 238, 0.28), 0 0 65px rgba(168, 85, 247, 0.25)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sleek dark-mode base styling */
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Full-screen transparent HTML5 Canvas overlay for confetti */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Mobile Mode Layout Overrides */
+        body.mobile-mode #app-shell {
+            max-width: 440px;
+            margin-left: auto;
+            margin-right: auto;
+            min-height: 100vh;
+            border-left: 1px solid rgba(148, 163, 184, 0.14);
+            border-right: 1px solid rgba(148, 163, 184, 0.14);
+            background-color: #0d1220;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+        }
+
+        body.mobile-mode header > div {
+            padding: 0.65rem 0.9rem !important;
+            gap: 0.5rem !important;
+        }
+
+        body.mobile-mode #header-brand-wrap {
+            flex: 1 1 100%;
+            justify-content: space-between;
+        }
+
+        body.mobile-mode #header-controls-wrap {
+            width: 100%;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+
+        body.mobile-mode #header-controls-wrap button {
+            width: 100%;
+            justify-content: center;
+            padding-top: 0.55rem;
+            padding-bottom: 0.55rem;
+        }
+
+        body.mobile-mode main {
+            padding-left: 0.9rem !important;
+            padding-right: 0.9rem !important;
+            padding-top: 1.15rem !important;
+        }
+
+        body.mobile-mode #hero-section {
+            padding: 1.4rem 1rem !important;
+            margin-bottom: 1.25rem !important;
+            border-radius: 1.35rem !important;
+        }
+
+        body.mobile-mode #milestone-counter {
+            font-size: 4.5rem !important;
+            line-height: 1 !important;
+        }
+
+        body.mobile-mode #roulette-section {
+            padding: 1.25rem 1rem !important;
+            margin-bottom: 1.25rem !important;
+            border-radius: 1.35rem !important;
+        }
+
+        body.mobile-mode #roulette-header-row {
+            flex-direction: column !important;
+            text-align: center !important;
+        }
+
+        body.mobile-mode #winner-card-inner,
+        body.mobile-mode #winner-info-row {
+            flex-direction: column !important;
+            text-align: center !important;
+        }
+
+        body.mobile-mode #winner-meta-row {
+            justify-content: center !important;
+        }
+
+        body.mobile-mode #winner-actions-row {
+            flex-direction: column !important;
+            width: 100% !important;
+        }
+
+        body.mobile-mode #winner-actions-row > * {
+            width: 100% !important;
+            justify-content: center !important;
+        }
+
+        body.mobile-mode #showcase-toolbar {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 0.75rem !important;
+        }
+
+        body.mobile-mode #search-input {
+            width: 100% !important;
+            padding-top: 0.65rem !important;
+            padding-bottom: 0.65rem !important;
+            font-size: 0.875rem !important;
+        }
+
+        body.mobile-mode #filter-bar {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            padding-bottom: 0.25rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        body.mobile-mode #filter-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        body.mobile-mode #filter-bar .filter-pill {
+            flex-shrink: 0;
+            padding: 0.55rem 0.9rem !important;
+        }
+
+        body.mobile-mode #projects-grid {
+            grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+            gap: 0.85rem !important;
+        }
+
+        body.mobile-mode .project-card {
+            padding: 1rem !important;
+        }
+
+        body.mobile-mode .touch-btn {
+            padding-top: 0.85rem !important;
+            padding-bottom: 0.85rem !important;
+            font-size: 0.92rem !important;
+        }
+
+        /* Active Roulette Tick Highlight */
+        .roulette-tick {
+            border-color: #facc15 !important;
+            background-color: rgba(250, 204, 21, 0.08) !important;
+            box-shadow: 0 0 28px rgba(250, 204, 21, 0.45), inset 0 0 12px rgba(250, 204, 21, 0.18) !important;
+            transform: scale(1.03);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Full-Screen Transparent Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- 1. DEVICE MODE START SCREEN MODAL OVERLAY                             -->
+    <!-- ===================================================================== -->
+    <div id="start-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0f19]/95 backdrop-blur-md transition-opacity duration-300">
+        <div class="w-full max-w-lg rounded-3xl bg-slate-900/95 border border-slate-800 p-6 sm:p-8 shadow-2xl text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider mb-5">
+                🏆 Milestone Unlocked • 20 / 20 Live
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">
+                Choose Your Experience
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base mb-7 leading-relaxed">
+                Select how you'd like to explore this 20-website milestone celebration. You can toggle layouts anytime from the top header.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Mobile Mode Option -->
+                <button onclick="enterApp('mobile')" class="group flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-800/60 hover:bg-cyan-500/15 border-2 border-slate-700/80 hover:border-cyan-400 transition-all duration-200 cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-400 group-hover:bg-cyan-400 group-hover:text-slate-950 group-hover:scale-110 flex items-center justify-center mb-3 transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold text-white">Mobile Mode</span>
+                    <span class="text-xs text-slate-400 mt-1">Compact single-column &amp; large touch buttons</span>
+                </button>
+
+                <!-- Laptop / Desktop Mode Option -->
+                <button onclick="enterApp('desktop')" class="group flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-800/60 hover:bg-purple-500/15 border-2 border-slate-700/80 hover:border-purple-400 transition-all duration-200 cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/15 text-purple-400 group-hover:bg-purple-400 group-hover:text-slate-950 group-hover:scale-110 flex items-center justify-center mb-3 transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold text-white">Laptop / Desktop</span>
+                    <span class="text-xs text-slate-400 mt-1">Full widescreen multi-column showcase grid</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN APPLICATION SHELL                                             -->
+    <!-- ===================================================================== -->
+    <div id="app-shell" class="transition-all duration-300">
+
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#0b0f19]/85 border-b border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand Title -->
+                <div id="header-brand-wrap" class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🚀</span>
+                        <span class="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-amber-300 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
+                            20 Live Websites
+                        </span>
+                    </div>
+                    <a href="https://github.com/reyansha062" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-amber-300 font-mono text-[11px] font-bold transition">
+                        by @reyansha062
+                    </a>
+                </div>
+
+                <!-- Header Controls -->
+                <div id="header-controls-wrap" class="flex items-center gap-2">
+                    <!-- Layout Mode Toggle Button -->
+                    <button id="header-mode-btn" onclick="toggleDeviceMode()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition cursor-pointer" title="Switch between Mobile and Desktop layout">
+                        <span id="header-mode-icon">💻</span>
+                        <span id="header-mode-text">Desktop Mode</span>
+                    </button>
+
+                    <!-- Quick Confetti Burst Button -->
+                    <button onclick="fireConfettiBurst(150)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 active:scale-95 transition cursor-pointer flex items-center gap-1.5">
+                        <span>🎉</span>
+                        <span>Celebrate</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+
+            <!-- =============================================================== -->
+            <!-- HERO CELEBRATION SECTION                                        -->
+            <!-- =============================================================== -->
+            <section id="hero-section" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-[#12182b] to-slate-900 border border-slate-800/90 p-6 sm:p-12 text-center mb-10 animate-glow-pulse">
+                <!-- Decorative ambient glows -->
+                <div class="absolute -top-28 -left-28 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-28 -right-28 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-mono font-bold mb-5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        MADE BY REYANSHA062 • 20 / 20 LIVE
+                    </div>
+
+                    <!-- Smooth Animated 0 -> 20 Counter -->
+                    <div class="flex flex-col items-center justify-center my-2">
+                        <div class="flex items-baseline justify-center gap-3">
+                            <span id="milestone-counter" class="text-7xl sm:text-9xl font-black tracking-tighter bg-gradient-to-r from-amber-300 via-cyan-300 to-purple-400 bg-clip-text text-transparent select-none animate-float">
+                                0
+                            </span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight mt-1">
+                            Live Websites
+                        </h2>
+                    </div>
+
+                    <p class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed mt-3 mb-8">
+                        Twenty ideas built, shipped, and deployed live on GitHub Pages—spanning multiplayer board games, 3D racers, action shooters, puzzle gauntlets, utilities, and interactive cards.
+                    </p>
+
+                    <!-- Confetti Controls Row -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <button onclick="fireConfettiBurst(160)" class="touch-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-amber-500/25 active:scale-95 transition cursor-pointer flex items-center justify-center gap-2">
+                            <span class="text-lg">🎊</span>
+                            <span>Launch Confetti</span>
+                        </button>
+
+                        <button id="rain-toggle-btn" onclick="toggleConfettiRain()" class="touch-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm sm:text-base transition cursor-pointer flex items-center justify-center gap-2.5">
+                            <span id="rain-status-dot" class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+                            <span id="rain-status-text">Confetti Rain: ON</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- RANDOM PROJECT ROULETTE LAUNCHER SECTION                        -->
+            <!-- =============================================================== -->
+            <section id="roulette-section" class="rounded-3xl bg-slate-900/90 border border-purple-500/30 p-6 sm:p-8 mb-10 shadow-xl">
+                <div id="roulette-header-row" class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <div class="text-center lg:text-left">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-purple-400 mb-1.5">
+                            <span>🎰</span>
+                            <span>Random Project Launcher</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+                            Can't decide which website to play first?
+                        </h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                            Spin the roulette wheel to cycle through all 20 live builds and pick a random winner!
+                        </p>
+                    </div>
+
+                    <button id="spin-roulette-btn" onclick="startProjectRoulette()" class="touch-btn w-full lg:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:via-indigo-500 hover:to-cyan-400 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-purple-600/25 active:scale-95 transition cursor-pointer flex items-center justify-center gap-2.5 shrink-0">
+                        <span class="text-xl">🎲</span>
+                        <span>Spin &amp; Pick a Random Site</span>
+                    </button>
+                </div>
+
+                <!-- Winner / Live Roulette Ticker Banner -->
+                <div id="roulette-winner-banner" class="hidden mt-6 pt-6 border-t border-slate-800">
+                    <div id="winner-card-inner" class="rounded-2xl bg-gradient-to-r from-amber-400/10 via-purple-500/10 to-cyan-500/10 border border-amber-400/50 p-5 flex flex-col md:flex-row items-center justify-between gap-5">
+                        <div id="winner-info-row" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                            <div id="winner-icon" class="w-16 h-16 rounded-2xl bg-slate-950 border border-amber-400/40 flex items-center justify-center text-4xl shrink-0 shadow-lg">
+                                🎯
+                            </div>
+                            <div>
+                                <div id="winner-meta-row" class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-300 mb-1">
+                                    <span id="winner-status-label">🏆 WINNER SELECTED</span>
+                                    <span>•</span>
+                                    <span id="winner-badge">#01</span>
+                                    <span>•</span>
+                                    <span id="winner-category" class="text-cyan-300">Games</span>
+                                </div>
+                                <h4 id="winner-title" class="text-xl sm:text-2xl font-black text-white">
+                                    Project Title
+                                </h4>
+                                <p id="winner-desc" class="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
+                                    Project description appears here.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="winner-actions-row" class="flex items-center gap-3 w-full md:w-auto shrink-0">
+                            <a id="winner-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn flex-1 md:flex-initial px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm text-center shadow-lg shadow-amber-500/20 transition">
+                                Open Website ↗
+                            </a>
+                            <button id="winner-qr-btn" onclick="" class="touch-btn px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm transition cursor-pointer flex items-center gap-1.5">
+                                <span>📱</span>
+                                <span>Show QR Code</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- 20-WEBSITE SHOWCASE GRID & CATEGORY FILTERS                     -->
+            <!-- =============================================================== -->
+            <section>
+                <div id="showcase-toolbar" class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2.5">
+                            <span>All 20 Live Builds</span>
+                            <span id="visible-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-cyan-300 font-mono text-xs">20</span>
+                        </h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
+                            Click any project to launch it live or tap <span class="text-slate-200 font-semibold">QR</span> to share to a phone.
+                        </p>
+                    </div>
+
+                    <!-- Category Filter Pills & Live Search -->
+                    <div id="showcase-controls" class="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <!-- Live Search Bar -->
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-xs pointer-events-none">🔍</span>
+                            <input id="search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="Search 20 sites..."
+                                   class="w-full sm:w-52 pl-8 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-cyan-400 focus:outline-none text-xs text-slate-200 placeholder-slate-500 transition">
+                        </div>
+
+                        <!-- Category Pills -->
+                        <div class="flex flex-wrap gap-2" id="filter-bar">
+                            <button onclick="setCategoryFilter('All')" data-filter="All" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/20 transition cursor-pointer">
+                                All (20)
+                            </button>
+                            <button onclick="setCategoryFilter('Games')" data-filter="Games" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer">
+                                🎮 Games
+                            </button>
+                            <button onclick="setCategoryFilter('Tools & Apps')" data-filter="Tools & Apps" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer">
+                                🛠️ Tools &amp; Apps
+                            </button>
+                            <button onclick="setCategoryFilter('Creative')" data-filter="Creative" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer">
+                                🎨 Creative
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Grid Container -->
+                <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                    <!-- Cards injected dynamically from PROJECTS array -->
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="mt-16 pt-8 border-t border-slate-800/80 text-center text-slate-500 text-xs sm:text-sm">
+                <p class="text-slate-300 font-semibold">
+                    Made by <a href="https://github.com/reyansha062" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 underline decoration-amber-400/50 underline-offset-4 font-mono font-bold">@reyansha062</a> 🚀
+                </p>
+                <p class="mt-1.5 text-slate-500">
+                    Celebrating <strong class="text-slate-300">20 Live Websites</strong> deployed on GitHub Pages
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INSTANT QR CODE SHARING MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0b0f19]/90 backdrop-blur-sm" onclick="closeQrModal(event)">
+        <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700/90 p-6 text-center shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeQrModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold transition cursor-pointer" aria-label="Close modal">
+                ✕
+            </button>
+
+            <div id="qr-modal-meta" class="inline-block px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-mono font-bold mb-2">
+                #01 • GAMES
+            </div>
+            <h4 id="qr-modal-title" class="text-xl font-black text-white mb-1">
+                Project Title
+            </h4>
+            <p class="text-xs text-slate-400 mb-5">
+                Scan with your phone camera to open immediately
+            </p>
+
+            <!-- QR Code Container (Client-side QRCode.js + Fallback API Image) -->
+            <div class="mx-auto w-56 h-56 bg-white p-3.5 rounded-2xl flex items-center justify-center shadow-inner mb-5 overflow-hidden">
+                <div id="qrcode-canvas-box" class="flex items-center justify-center"></div>
+            </div>
+
+            <!-- Copyable URL Field -->
+            <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl p-2 mb-4">
+                <input id="qr-url-field" type="text" readonly class="w-full bg-transparent text-xs font-mono text-slate-300 focus:outline-none px-1.5" value="">
+                <button id="copy-link-btn" onclick="copyShareLink()" class="px-3.5 py-2 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black shrink-0 cursor-pointer transition">
+                    Copy Link
+                </button>
+            </div>
+
+            <a id="qr-visit-btn" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn block w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm transition">
+                Visit Live Site ↗
+            </a>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: DATA, CONFETTI ENGINE, ROULETTE & QR GENERATOR            -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * EXACT 20 LIVE GITHUB PAGES REPOSITORIES (reyansha062.github.io)
+         * Excluding Website_Celbration (the host celebration page itself)
+         * ===================================================================
+         */
+        const PROJECTS = [
+            {
+                id: 1,
+                title: "Jarvis",
+                category: "Tools & Apps",
+                icon: "🤖",
+                description: "AI voice assistant & smart helper inspired by Tony Stark.",
+                url: "https://reyansha062.github.io/Jarvis/"
+            },
+            {
+                id: 2,
+                title: "Snake_Laders",
+                category: "Games",
+                icon: "🐍",
+                description: "Classic Snakes & Ladders digital board game.",
+                url: "https://reyansha062.github.io/Snake_Laders/"
+            },
+            {
+                id: 3,
+                title: "Reyu_AI",
+                category: "Tools & Apps",
+                icon: "🧠",
+                description: "Lightweight standalone browser AI chat interface.",
+                url: "https://reyansha062.github.io/Reyu_AI/"
+            },
+            {
+                id: 4,
+                title: "Racing_games",
+                category: "Games",
+                icon: "🏎️",
+                description: "5,000m 3D Asphalt-style arcade racing game with AI bots.",
+                url: "https://reyansha062.github.io/Racing_games/"
+            },
+            {
+                id: 5,
+                title: "Fire-launch",
+                category: "Games",
+                icon: "🔥",
+                description: "Top-down battle royale shooter inspired by Free Fire.",
+                url: "https://reyansha062.github.io/Fire-launch/"
+            },
+            {
+                id: 6,
+                title: "Marvel_Order",
+                category: "Creative",
+                icon: "🦸",
+                description: "Interactive Marvel Cinematic Universe timeline & watch order.",
+                url: "https://reyansha062.github.io/Marvel_Order/"
+            },
+            {
+                id: 7,
+                title: "dinasour-game",
+                category: "Games",
+                icon: "🦖",
+                description: "Endless desert dino runner arcade game.",
+                url: "https://reyansha062.github.io/dinasour-game/"
+            },
+            {
+                id: 8,
+                title: "Globe_Finder",
+                category: "Tools & Apps",
+                icon: "🌍",
+                description: "Interactive world & India map geography explorer.",
+                url: "https://reyansha062.github.io/Globe_Finder/"
+            },
+            {
+                id: 9,
+                title: "GTA6",
+                category: "Games",
+                icon: "🌴",
+                description: "Open-world action tribute & countdown experience.",
+                url: "https://reyansha062.github.io/GTA6/"
+            },
+            {
+                id: 10,
+                title: "whatscame",
+                category: "Tools & Apps",
+                icon: "🛡️",
+                description: "Scam & link safety checker utility.",
+                url: "https://reyansha062.github.io/whatscame/"
+            },
+            {
+                id: 11,
+                title: "Bounce-Rush",
+                category: "Games",
+                icon: "⚡",
+                description: "Fast-paced arcade bouncing obstacle runner.",
+                url: "https://reyansha062.github.io/Bounce-Rush/"
+            },
+            {
+                id: 12,
+                title: "flappy-bird",
+                category: "Games",
+                icon: "🐦",
+                description: "Classic tap-to-fly arcade bird challenge.",
+                url: "https://reyansha062.github.io/flappy-bird/"
+            },
+            {
+                id: 13,
+                title: "Brain_Gauntlet",
+                category: "Games",
+                icon: "🧩",
+                description: "100-level multi-game puzzle gauntlet with Tic-Tac-Toe, Color Flood & Mastermind.",
+                url: "https://reyansha062.github.io/Brain_Gauntlet/"
+            },
+            {
+                id: 14,
+                title: "Ludo",
+                category: "Games",
+                icon: "🎲",
+                description: "Multiplayer classic Ludo board game in the browser.",
+                url: "https://reyansha062.github.io/Ludo/"
+            },
+            {
+                id: 15,
+                title: "Diwali",
+                category: "Creative",
+                icon: "🪔",
+                description: "Festive Diwali lights, fireworks & celebration showcase.",
+                url: "https://reyansha062.github.io/Diwali/"
+            },
+            {
+                id: 16,
+                title: "Chess_Master",
+                category: "Games",
+                icon: "♟️",
+                description: "Full-featured Chess with Local, AI Bot & Online modes.",
+                url: "https://reyansha062.github.io/Chess_Master/"
+            },
+            {
+                id: 17,
+                title: "AeroCast",
+                category: "Tools & Apps",
+                icon: "⛅",
+                description: "Live weather forecast web app powered by Open-Meteo.",
+                url: "https://reyansha062.github.io/AeroCast/"
+            },
+            {
+                id: 18,
+                title: "Get_Well_Soon",
+                category: "Creative",
+                icon: "💐",
+                description: "Heartfelt mobile-responsive digital greeting card with PDF export.",
+                url: "https://reyansha062.github.io/Get_Well_Soon/"
+            },
+            {
+                id: 19,
+                title: "Excuse_Factory",
+                category: "Creative",
+                icon: "🎭",
+                description: "Fun interactive creative excuse generator.",
+                url: "https://reyansha062.github.io/Excuse_Factory/"
+            },
+            {
+                id: 20,
+                title: "INFO",
+                category: "Tools & Apps",
+                icon: "🪪",
+                description: "Developer profile & information hub.",
+                url: "https://reyansha062.github.io/INFO/"
+            }
+        ];
+
+        // Global UI State
+        let deviceMode = 'desktop';
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let rouletteRunning = false;
+        let confettiRainActive = true;
+
+        // ===================================================================
+        // 1. DEVICE MODE SELECTION & HEADER TOGGLE
+        // ===================================================================
+        function enterApp(selectedMode) {
+            deviceMode = selectedMode;
+            applyDeviceLayout();
+
+            const startModal = document.getElementById('start-modal');
+            startModal.classList.add('opacity-0');
+            setTimeout(() => {
+                startModal.classList.add('hidden');
+            }, 300);
+
+            // Trigger celebratory entrance: 0 -> 20 counter & initial confetti burst
+            animateMilestoneCounter(0, 20, 1500);
+            fireConfettiBurst(180);
+        }
+
+        function toggleDeviceMode() {
+            deviceMode = deviceMode === 'desktop' ? 'mobile' : 'desktop';
+            applyDeviceLayout();
+        }
+
+        function applyDeviceLayout() {
+            const body = document.body;
+            const iconEl = document.getElementById('header-mode-icon');
+            const textEl = document.getElementById('header-mode-text');
+
+            if (deviceMode === 'mobile') {
+                body.classList.add('mobile-mode');
+                iconEl.textContent = '📱';
+                textEl.textContent = 'Mobile Mode';
+            } else {
+                body.classList.remove('mobile-mode');
+                iconEl.textContent = '💻';
+                textEl.textContent = 'Desktop Mode';
+            }
+        }
+
+        // ===================================================================
+        // 2. SMOOTH ANIMATED COUNTER (0 -> 20)
+        // ===================================================================
+        function animateMilestoneCounter(start, end, durationMs) {
+            const counterEl = document.getElementById('milestone-counter');
+            let startTime = null;
+
+            function frame(now) {
+                if (!startTime) startTime = now;
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / durationMs, 1);
+                // Ease-out quartic curve for smooth deceleration
+                const eased = 1 - Math.pow(1 - progress, 4);
+                counterEl.textContent = Math.floor(start + (end - start) * eased);
+
+                if (progress < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    counterEl.textContent = end;
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        // ===================================================================
+        // 3. RENDER 20-WEBSITE SHOWCASE GRID & CATEGORY FILTERS
+        // ===================================================================
+        function handleSearchInput(value) {
+            searchQuery = value.trim().toLowerCase();
+            renderProjectGrid();
+        }
+
+        function renderProjectGrid() {
+            const grid = document.getElementById('projects-grid');
+            const countBadge = document.getElementById('visible-count-badge');
+            grid.innerHTML = '';
+
+            const filteredProjects = PROJECTS.filter(item => {
+                const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+                const matchesSearch = !searchQuery ||
+                    item.title.toLowerCase().includes(searchQuery) ||
+                    item.description.toLowerCase().includes(searchQuery) ||
+                    item.category.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (countBadge) {
+                countBadge.textContent = filteredProjects.length;
+            }
+
+            if (filteredProjects.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl bg-slate-900/70 border border-slate-800 p-8 text-center text-slate-400 text-sm">
+                        No matching websites found for "<strong class="text-white">${searchQuery}</strong>".
+                    </div>
+                `;
+                return;
+            }
+
+            filteredProjects.forEach(project => {
+                const badgeNum = String(project.id).padStart(2, '0');
+                const card = document.createElement('article');
+                card.id = `card-project-${project.id}`;
+                card.className = "project-card group relative flex flex-col justify-between rounded-2xl bg-slate-900/90 hover:bg-slate-800/95 border border-slate-800 hover:border-cyan-400/50 p-5 transition-all duration-200 shadow-lg";
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Top Row: Milestone Badge & Category Tag -->
+                        <div class="flex items-center justify-between gap-2 mb-3.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/30 text-amber-300 font-mono text-xs font-extrabold">
+                                #${badgeNum}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-cyan-300 text-[11px] font-semibold">
+                                ${project.category}
+                            </span>
+                        </div>
+
+                        <!-- Icon & Title -->
+                        <div class="flex items-center gap-3 mb-2.5">
+                            <div class="w-11 h-11 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                                ${project.icon}
+                            </div>
+                            <h4 class="font-extrabold text-base sm:text-lg text-white leading-snug group-hover:text-amber-300 transition-colors break-all">
+                                ${project.title}
+                            </h4>
+                        </div>
+
+                        <!-- Short Description -->
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
+                            ${project.description}
+                        </p>
+                    </div>
+
+                    <!-- Card Actions: Launch Site & QR Button -->
+                    <div class="flex items-center gap-2 pt-3 border-t border-slate-800/80">
+                        <a href="${project.url}" target="_blank" rel="noopener noreferrer"
+                           class="touch-btn flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-1.5">
+                            <span>Launch Site</span>
+                            <span>↗</span>
+                        </a>
+                        <button onclick="openQrModal(${project.id})"
+                                class="touch-btn py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1"
+                                title="Show QR Code">
+                            <span>📱</span>
+                            <span>QR</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setCategoryFilter(category) {
+            activeCategory = category;
+
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                if (pill.dataset.filter === category) {
+                    pill.className = "filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/20 transition cursor-pointer";
+                } else {
+                    pill.className = "filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer";
+                }
+            });
+
+            renderProjectGrid();
+        }
+
+        // ===================================================================
+        // 4. RANDOM PROJECT ROULETTE LAUNCHER
+        // ===================================================================
+        function startProjectRoulette() {
+            if (rouletteRunning) return;
+            rouletteRunning = true;
+
+            // Reset search and category filter so all 20 cards are visible during spin
+            if (searchQuery) {
+                searchQuery = '';
+                const searchInput = document.getElementById('search-input');
+                if (searchInput) searchInput.value = '';
+            }
+            if (activeCategory !== 'All') {
+                setCategoryFilter('All');
+            } else {
+                renderProjectGrid();
+            }
+
+            const spinBtn = document.getElementById('spin-roulette-btn');
+            const banner = document.getElementById('roulette-winner-banner');
+            const statusLabel = document.getElementById('winner-status-label');
+            const badgeEl = document.getElementById('winner-badge');
+            const catEl = document.getElementById('winner-category');
+            const iconEl = document.getElementById('winner-icon');
+            const titleEl = document.getElementById('winner-title');
+            const descEl = document.getElementById('winner-desc');
+            const openBtn = document.getElementById('winner-open-btn');
+            const qrBtn = document.getElementById('winner-qr-btn');
+
+            banner.classList.remove('hidden');
+            statusLabel.textContent = "🎰 SPINNING THROUGH 20 SITES...";
+            spinBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            let stepCount = 0;
+            const totalSteps = 24;
+            let intervalDelay = 55;
+            let lastPickedIndex = -1;
+
+            function rouletteStep() {
+                // Clear previous glowing card highlight
+                document.querySelectorAll('.roulette-tick').forEach(el => {
+                    el.classList.remove('roulette-tick');
+                });
+
+                // Pick a different index than the immediate previous tick
+                let nextIndex;
+                do {
+                    nextIndex = Math.floor(Math.random() * PROJECTS.length);
+                } while (nextIndex === lastPickedIndex && PROJECTS.length > 1);
+                lastPickedIndex = nextIndex;
+
+                const currentProject = PROJECTS[nextIndex];
+
+                // Update banner preview live
+                badgeEl.textContent = `#${String(currentProject.id).padStart(2, '0')}`;
+                catEl.textContent = currentProject.category;
+                iconEl.textContent = currentProject.icon;
+                titleEl.textContent = currentProject.title;
+                descEl.textContent = currentProject.description;
+                openBtn.href = currentProject.url;
+                qrBtn.onclick = () => openQrModal(currentProject.id);
+
+                // Highlight corresponding card with glowing border
+                const cardEl = document.getElementById(`card-project-${currentProject.id}`);
+                if (cardEl) {
+                    cardEl.classList.add('roulette-tick');
+                }
+
+                stepCount++;
+                if (stepCount < totalSteps) {
+                    // Gradually slow down the roulette wheel
+                    intervalDelay += 14;
+                    setTimeout(rouletteStep, intervalDelay);
+                } else {
+                    // Roulette landed on final winner!
+                    rouletteRunning = false;
+                    spinBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    statusLabel.textContent = "🏆 WINNER SELECTED!";
+                    fireConfettiBurst(130);
+                }
+            }
+
+            rouletteStep();
+        }
+
+        // ===================================================================
+        // 5. INSTANT QR CODE SHARING MODAL
+        // ===================================================================
+        function openQrModal(projectId) {
+            const project = PROJECTS.find(p => p.id === projectId);
+            if (!project) return;
+
+            const modal = document.getElementById('qr-modal');
+            const metaEl = document.getElementById('qr-modal-meta');
+            const titleEl = document.getElementById('qr-modal-title');
+            const qrBox = document.getElementById('qrcode-canvas-box');
+            const urlField = document.getElementById('qr-url-field');
+            const visitBtn = document.getElementById('qr-visit-btn');
+            const copyBtn = document.getElementById('copy-link-btn');
+
+            metaEl.textContent = `#${String(project.id).padStart(2, '0')} • ${project.category.toUpperCase()}`;
+            titleEl.textContent = `${project.icon} ${project.title}`;
+            urlField.value = project.url;
+            visitBtn.href = project.url;
+            copyBtn.textContent = 'Copy Link';
+
+            // Clear old QR and generate fresh QR code (with API fallback if offline/blocked)
+            qrBox.innerHTML = '';
+            try {
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(qrBox, {
+                        text: project.url,
+                        width: 192,
+                        height: 192,
+                        colorDark: "#0b0f19",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } else {
+                    throw new Error("QRCode library unavailable");
+                }
+            } catch (err) {
+                const fallbackImg = document.createElement('img');
+                fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=192x192&data=${encodeURIComponent(project.url)}`;
+                fallbackImg.alt = `QR code for ${project.title}`;
+                fallbackImg.className = "w-48 h-48 object-contain";
+                qrBox.appendChild(fallbackImg);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQrModal(event) {
+            if (event && event.target !== document.getElementById('qr-modal')) return;
+            const modal = document.getElementById('qr-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyShareLink() {
+            const urlField = document.getElementById('qr-url-field');
+            const copyBtn = document.getElementById('copy-link-btn');
+
+            urlField.select();
+            urlField.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy Link';
+                }, 1800);
+            } catch (e) {
+                console.error('Copy command failed:', e);
+            }
+        }
+
+        // ===================================================================
+        // 6. HTML5 CANVAS CONFETTI PARTICLE ENGINE
+        // ===================================================================
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const ctx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+
+        const PALETTE = [
+            '#facc15', // Gold
+            '#22d3ee', // Cyan
+            '#a855f7', // Purple
+            '#f472b6', // Pink
+            '#34d399', // Emerald
+            '#fb923c', // Orange
+            '#60a5fa'  // Sky Blue
+        ];
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        class RibbonParticle {
+            constructor(isBurst = false) {
+                this.isBurst = isBurst;
+                this.x = isBurst
+                    ? confettiCanvas.width * (0.25 + Math.random() * 0.5)
+                    : Math.random() * confettiCanvas.width;
+                this.y = isBurst
+                    ? confettiCanvas.height * 0.42
+                    : -18;
+
+                this.width = Math.random() * 9 + 5;
+                this.height = Math.random() * 5 + 4;
+                this.color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+
+                // Velocity & physics
+                this.vx = isBurst ? (Math.random() - 0.5) * 18 : (Math.random() - 0.5) * 2.2;
+                this.vy = isBurst ? (Math.random() * -15 - 4) : (Math.random() * 2.6 + 1.8);
+                this.gravity = isBurst ? 0.28 : 0.03;
+                this.drag = isBurst ? 0.975 : 0.995;
+
+                // Flutter & rotation
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 11;
+                this.flutterPhase = Math.random() * Math.PI * 2;
+                this.flutterSpeed = Math.random() * 0.08 + 0.03;
+                this.alpha = 1;
+            }
+
+            update() {
+                this.vx *= this.drag;
+                this.vy += this.gravity;
+                this.flutterPhase += this.flutterSpeed;
+
+                this.x += this.vx + Math.sin(this.flutterPhase) * 1.1;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > confettiCanvas.height + 24) {
+                    this.alpha = 0;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                // Simulate 3D ribbon flip using cosine scale
+                const flipScale = Math.cos(this.flutterPhase);
+                ctx.scale(1, flipScale === 0 ? 0.1 : flipScale);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
+                ctx.restore();
+            }
+        }
+
+        function fireConfettiBurst(amount = 140) {
+            for (let i = 0; i < amount; i++) {
+                confettiPieces.push(new RibbonParticle(true));
+            }
+        }
+
+        function toggleConfettiRain() {
+            confettiRainActive = !confettiRainActive;
+            const dot = document.getElementById('rain-status-dot');
+            const text = document.getElementById('rain-status-text');
+
+            if (confettiRainActive) {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]';
+                text.textContent = 'Confetti Rain: ON';
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+                text.textContent = 'Confetti Rain: OFF';
+            }
+        }
+
+        function runConfettiLoop() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            // Spawn gentle celebratory rain if enabled
+            if (confettiRainActive && confettiPieces.length < 85 && Math.random() < 0.35) {
+                confettiPieces.push(new RibbonParticle(false));
+            }
+
+            for (let i = confettiPieces.length - 1; i >= 0; i--) {
+                const p = confettiPieces[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    confettiPieces.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(runConfettiLoop);
+        }
+
+        // Start rendering on window load
+        window.onload = function () {
+            renderProjectGrid();
+            runConfettiLoop();
+        };
+    </script>
+</body>
+</html>
